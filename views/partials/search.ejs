@@ -1,0 +1,37 @@
+<form id ="search-bar" method="get" action="/plays">
+
+  <label>Name:</label>
+  <input type="text" name="name" />
+
+  <label>Format:</label>
+  <select name="format">
+    <option value="">Any</option>
+    <option value="play">Play</option>
+    <option value="musical">Musical</option>
+    <option value="concert">Concert</option>
+    <option value="opera">Opera</option>
+    <option value="revue">Revue</option>
+    <option value="other">Other</option>
+  </select>
+
+  <label>Year:</label>
+  <input type="number" name="year" min="1900" max="2030"/>
+
+  <label>Rating:</label>
+  <select name="rating">
+    <option value="">Any</option>
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+    <option value="4">4</option>
+    <option value="5">5</option>
+  </select>
+  
+  <input type="text" name="cast" />
+  <label>Cast: </label>
+
+  <label>Creators:</label>
+  <input type="text" name="creatorName" />
+
+  <button type="submit" id="search-button">Search</button>
+</form>

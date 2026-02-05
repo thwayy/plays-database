@@ -1,0 +1,39 @@
+<!-- This is the catalog of all plays/plays filtered by search -->
+<%- include("./partials/head.ejs") %> 
+<%- include("./partials/nav.ejs") %>
+<%- include("./partials/search.ejs") %>
+<div class="container">
+  <% if (plays.length === 0) { %>
+  <p>No plays found.</p>
+  <% } else { %>
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Format</th>
+      <th>Year</th>
+      <th>Rating</th>
+      <th>Details</th>
+      <th>Edit</th>
+      <th>Delete</th>
+    </tr>
+
+    <% plays.forEach(play => { %>
+    <tr>
+      <td><%= play.name %></td>
+      <td><%= play.format %></td>
+      <td><%= play.year %></td>
+      <td><%= play.rating %></td>
+      <td><a class="table-link" href="/plays/<%-play._id%>"><button id="details-button">Details</button></a></td>
+      <td><a class="table-link" href="/plays/<%= play._id %>/update-form"><button id="edit-button">Edit</button></a></td>
+      <td>
+        <form
+          action="/plays/<%= play._id %>/delete"method="post"
+          id="delete-button-form" >
+          <button type="submit" id="delete-button">Delete</button>
+        </form>
+      </td>
+    </tr>
+    <% }) %>
+  </table>
+  <% } %>
+</div>

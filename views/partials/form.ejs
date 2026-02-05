@@ -1,0 +1,92 @@
+<!-- Add form page's form -->
+<div class="form-container">
+  <form action="/submit" method="post">
+    <label for="name">Name:</label>
+    <input
+      type="text"
+      name="name"
+      id="name"
+      minlength="2"
+      maxlength="90"
+      placeholder="Name"
+      required
+    />
+
+    <label for="format">Format:</label>
+    <select name="format" id="format" required>
+      <option value="" disabled selected>Select format</option>
+      <option value="play">Play</option>
+      <option value="musical">Musical</option>
+      <option value="concert">Concert</option>
+      <option value="opera">Opera</option>
+      <option value="revue">Revue</option>
+      <option value="other">Other</option>
+    </select>
+
+    <label for="year">Release Year:</label>
+    <input
+      type="number"
+      min="1900"
+      max="2026"
+      name="year"
+      id="year"
+      placeholder="Year"
+      required
+    />
+
+    <label for="rating">Personal Rating:</label>
+    <select name="rating" id="rating" required>
+      <option value="" disabled selected>Select a rating</option>
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5">5</option>
+    </select>
+
+    <label>Cast:</label>
+    <div class="cast-input">
+      <input
+        type="text"
+        name="cast[]"
+        id="cast"
+        minlength="2"
+        maxlength="30"
+        required
+      />
+      <button class="add-cast" type="button">+</button>
+      <!-- first field/field group has add button -->
+    </div>
+
+    <label>Creator(s):</label>
+    <div class="form-group">
+      <div class="role-name-group">
+        <label>Role:</label>
+        <select name="creatorRole[]" required>
+          <option value="writer">writer</option>
+          <option value="director">director</option>
+          <option value="composer">composer</option>
+        </select>
+        <label>Name:</label>
+        <input
+          type="text"
+          name="creatorName[]"
+          minlength="2"
+          maxlength="30"
+          required
+        />
+        <button class="add-creator" type="button">+</button>
+        <!-- first field/field group has add button -->
+      </div>
+    </div>
+
+    <div class="final-button-group">
+      <button type="submit" class="final-button">Submit</button>
+      <a href="/plays" class="button-link"
+        ><button class="final-button" id="see-all-button" type="button">
+          See all plays
+        </button></a
+      >
+    </div>
+  </form>
+</div>

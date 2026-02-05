@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Charts</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <%- include("./partials/nav.ejs") %>
+
+    <h1>Visualizations</h1>
+    <div class="chart-nav">
+        <a href="#yearHeader">By year</a>
+        <a href="#formatHeader">By format</a>
+        <a href="#actorHeader">By actors</a>
+        <a href="#writerHeader">By writers</a>
+        <a href="#directorHeader">By directors</a>
+        <a href="#composerHeader">By composer</a>
+    </div>
+    <div class="chart-container">
+      <h2 id="yearHeader">Plays by Year</h2>
+      <canvas id="yearChart"></canvas>
+    </div>
+
+    <div class="chart-container">
+      <h2 id="formatHeader">Plays by Format</h2>
+      <canvas id="formatChart" size="400px"></canvas>
+    </div>
+
+    <div class="chart-container">
+      <h2 id="actorHeader">Top Actors</h2>
+      <canvas id="actorChart"></canvas>
+    </div>
+
+    <div class="chart-container">
+      <h2 id="writerHeader">Top Writers</h2>
+      <canvas id="writerChart"></canvas>
+    </div>
+
+    <div class="chart-container">
+      <h2 id="directorHeader">Top Directors</h2>
+      <canvas id="directorChart"></canvas>
+    </div>
+
+    <div class="chart-container">
+      <h2 id="composerHeader">Top Composers</h2>
+      <canvas id="composerChart"></canvas>
+    </div>
+  </body>
+</html>
+
+<script>
+  /* adapted from youtube tutorial titled 'Create Dynamic Charts with JSON, JavaScript, and Chart.js'. I modified the function to also 
+    take parameters for canvas id and label  
+    @reference https://youtu.be/XPOSEf40SkQ?si=fwmPKtRdPGeLZISS
+    */
+  function createChart(cid, data, labels, type) {
+    const ctx = document.getElementById(cid);
+    new Chart(ctx, {
+      type: type,
+      data: {
+        labels: labels,
+        datasets: [
+          {
+            data: data,
+            borderWidth: 1,
+          },
+        ],
+      },
+      options: {
+        plugins: {
+          legend: {
+            display: false,
+          },
+        },
+      },
+    });
+  }
+
+  fetch("/api/stats/year")
+    .then((response) => response.json())
+    .then((data) => {
+      createChart("yearChart", data.counts, data.years, "line");
+    });
+
+  fetch("/api/stats/format")
+    .then((response) => response.json())
+    .then((data) => {
+      createChart("formatChart", data.counts, data.labels, "pie");
+    });
+
+  fetch("/api/stats/actors")
+    .then((response) => response.json())
+    .then((data) => {
+      createChart("actorChart", data.counts, data.actors, "bar");
+    });
+
+  fetch("/api/stats/writers")
+    .then((response) => response.json())
+    .then((data) => {
+      createChart("writerChart", data.counts, data.writers, "bar");
+    });
+
+  fetch("/api/stats/directors")
+    .then((response) => response.json())
+    .then((data) => {
+      createChart("directorChart", data.counts, data.directors, "bar");
+    });
+
+  fetch("/api/stats/composers")
+    .then((response) => response.json())
+    .then((data) => {
+      createChart("composerChart", data.counts, data.composers, "bar");
+    });
+</script>

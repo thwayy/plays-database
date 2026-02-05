@@ -1,0 +1,27 @@
+<!-- Details page -->
+<%- include("./partials/head.ejs") %>
+<%- include("./partials/nav.ejs") %>
+<div class="container">
+<h1><%= play.name %></h1>
+<p>Format: <%= play.format %></p>
+<p>Release Year:<%= play.year %></p>
+<p>My rating: <%= play.rating %>/5</p>
+<h4>Cast</h4>
+<% play.cast.forEach(castMember => { %>
+    <p><%= castMember %></p>
+<% }) %>
+ <h4>Creator(s)</h4>
+ <table>
+    <tr>
+        <th>Role</th>
+        <th>Name</th>
+    </tr>
+    <% play.creators.forEach(creator => { %>
+    <tr><td><%= creator.creatorRole %></td>
+    <td><%= creator.creatorName %></td></tr>
+<% }) %>
+ </table>
+ <div class="final-button-group">
+    <a class="table-link" href="/plays/<%= play._id %>/update-form"><button id="edit-button">Edit</button></a>
+ </div>
+</div>
